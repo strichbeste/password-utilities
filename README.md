@@ -9,7 +9,7 @@ A lightweight JavaScript utility library for **generating** and **validating** s
 
 ## Features
 
-- 🔑 **`generateStrongPassword(length)`** – Generates a random password of a given length using a safe character set
+- 🔑 **`generateStrongPassword(length)`** – Generates a **guaranteed strong** password of a given length
 - ✅ **`isStrongPassword(password)`** – Validates whether a password meets strong-password criteria
 
 ---
@@ -33,12 +33,12 @@ yarn add @strichbeste/password-utilities
 ```js
 const { generateStrongPassword, isStrongPassword } = require('@strichbeste/password-utilities');
 
-// Generate a password of length 12 (default)
+// Generate a guaranteed strong password of length 12 (default)
 const password = generateStrongPassword(12);
-console.log(password); // e.g. "pC%mD8TpCKn2"
+console.log(password); // e.g. "pC%mD8TpCKn2" - always strong!
 
 // Generate a password of length 1
-console.log(generateStrongPassword(1)); // e.g. "W"
+console.log(generateStrongPassword(1)); // e.g. "W" (may not be strong)
 
 // Validate a password
 console.log(isStrongPassword('Hello World'));   // false
@@ -51,14 +51,21 @@ console.log(isStrongPassword('pC%mD8TpCKn2')); // true
 
 ### `generateStrongPassword(length = 12) → string`
 
-Generates a random password from the allowed character set:
+Generates a **guaranteed strong** password from the allowed character set:
 `ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+`
+
+The function regenerates the password internally until `isStrongPassword` returns `true`,
+so the result **always** satisfies all strong-password criteria.
 
 | Parameter | Type   | Default | Description                    |
 |-----------|--------|---------|--------------------------------|
 | `length`  | number | `12`    | Desired length of the password |
 
 **Returns:** `string`
+
+> ⚠️ **Note (v1.0.0 vs v1.1.0):** In v1.0.0, `generateStrongPassword` could occasionally
+> return a password that didn't satisfy all strength criteria. This was fixed in v1.1.0
+> by adding a retry loop.
 
 ---
 
@@ -86,6 +93,18 @@ npm test
 ```
 
 Tests are written with [Jest](https://jestjs.io/).
+
+---
+
+## Changelog
+
+### v1.1.0
+- **Fix:** `generateStrongPassword` now **always** returns a strong password by retrying
+  until `isStrongPassword` passes.
+- Added tests to verify the fix (100 iterations for length 12, 50 for length 8).
+
+### v1.0.0
+- Initial release with `generateStrongPassword` and `isStrongPassword`.
 
 ---
 

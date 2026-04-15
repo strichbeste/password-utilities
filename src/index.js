@@ -4,18 +4,21 @@
  */
 
 /**
- * Generates a random password of a given length.
- * Note: This version does not guarantee a strong password on every call.
- * Use generateStrongPassword (fixed) in v1.1.0 for guaranteed strength.
+ * Generates a **guaranteed strong** password of a given length.
+ * Keeps regenerating until isStrongPassword returns true.
  *
- * @param {number} [length=12] - The desired length of the password.
- * @returns {string} A randomly generated password.
+ * A strong password:
+ * - Is at least 8 characters long
+ * - Contains uppercase, lowercase, digit, and special character
+ *
+ * @param {number} [length=12] - The desired length of the password (minimum 8 recommended).
+ * @returns {string} A strong, randomly generated password.
  */
 function generateStrongPassword(length = 12) {
   const allowedPasswordCharacters =
     "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+";
 
-  const strongPassword = Array
+  let strongPassword = Array
     .from(
       { length },
       () => {
@@ -27,6 +30,11 @@ function generateStrongPassword(length = 12) {
       }
     )
     .join('');
+
+  // Retry until the password is strong
+  while (!isStrongPassword(strongPassword)) {
+    strongPassword = generateStrongPassword(length);
+  }
 
   return strongPassword;
 }

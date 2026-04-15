@@ -22,6 +22,21 @@ describe('generateStrongPassword', () => {
     const password = generateStrongPassword(50);
     expect(allowed.test(password)).toBe(true);
   });
+
+  // v1.1.0 fix: generated passwords must ALWAYS be strong
+  test('always returns a strong password (fix verification)', () => {
+    for (let i = 0; i < 100; i++) {
+      const pw = generateStrongPassword(12);
+      expect(isStrongPassword(pw)).toBe(true);
+    }
+  });
+
+  test('always returns a strong password for length 8', () => {
+    for (let i = 0; i < 50; i++) {
+      const pw = generateStrongPassword(8);
+      expect(isStrongPassword(pw)).toBe(true);
+    }
+  });
 });
 
 // ─── isStrongPassword ─────────────────────────────────────────────────────────

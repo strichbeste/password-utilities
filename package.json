@@ -1,6 +1,6 @@
 {
   "name": "@strichbeste/password-utilities",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A JavaScript utility library for generating and validating strong passwords",
   "main": "src/index.js",
   "scripts": {
