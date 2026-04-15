@@ -1,0 +1,15 @@
+{
+  "name": "@strichbeste/password-utilities",
+  "version": "1.0.0",
+  "description": "A JavaScript utility library for generating and validating strong passwords",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": ["password", "security", "utilities", "generator", "validator"],
+  "author": "strichbeste",
+  "license": "MIT",
+  "devDependencies": {
+    "jest": "^29.0.0"
+  }
+}
